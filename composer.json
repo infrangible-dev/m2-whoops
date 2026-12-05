@@ -2,7 +2,7 @@
     "name": "infrangible/m2-whoops",
     "description": "Shows clear, detailed error pages with the cause and the affected code while a store runs in developer mode, to find and fix errors faster.",
     "type": "magento2-module",
-    "version": "1.0.3",
+    "version": "2.0.0",
     "license": "MIT",
     "keywords": [
         "Magento",
@@ -13,7 +13,7 @@
         "developer error page",
         "debug errors in developer mode"
     ],
-    "homepage": "https://github.com/infrangible-dev/m2-whoops",
+    "homepage": "https://www.infrangible.dev/modules/whoops",
     "authors": [
         {
             "name": "Andreas Knollmann",
@@ -23,10 +23,13 @@
         }
     ],
     "require": {
-        "php": ">=7.1",
-        "magento/framework": "~101.0.0|~102.0.0|~103.0.0",
-        "infrangible/m2-foundation": "~2.2.0",
-        "filp/whoops": "~2.19.0"
+        "php": ">=8.1",
+        "filp/whoops": "~2.19.0",
+        "infrangible/m2-foundation": "~3.0.3",
+        "magento/framework": "~103.0.6"
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
     },
     "autoload": {
         "files": [

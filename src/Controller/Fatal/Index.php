@@ -2,61 +2,37 @@
 
 declare(strict_types=1);
 
-namespace Infrangible\Whoops\Controller\Fatal;
-
-use Magento\Catalog\Model\ProductFactory;
-use Magento\ConfigurableProduct\Model\Product\Type\Configurable;
-use Magento\Framework\App\ActionInterface;
-use Magento\Framework\App\State;
-use Magento\Framework\Controller\Result\ForwardFactory;
-
 /**
  * @author      Andreas Knollmann
- * @copyright   Copyright (c) 2014-2024 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
  */
-class Index implements ActionInterface
+
+namespace Infrangible\Whoops\Controller\Fatal;
+
+use Infrangible\Whoops\Controller\ErrorTrigger;
+
+/**
+ * Causes a fatal error in developer mode by exceeding a time limit of one second.
+ */
+class Index extends ErrorTrigger
 {
-    /** @var ProductFactory */
-    protected $productFactory;
-
-    /** @var \Magento\Catalog\Model\ResourceModel\ProductFactory */
-    protected $productResourceFactory;
-
-    /** @var State */
-    protected $state;
-
-    /** @var ForwardFactory */
-    protected $forwardFactory;
-
-    public function __construct(
-        ProductFactory $productFactory,
-        \Magento\Catalog\Model\ResourceModel\ProductFactory $productResourceFactory,
-        State $state,
-        ForwardFactory $forwardFactory
-    ) {
-        $this->productFactory = $productFactory;
-        $this->productResourceFactory = $productResourceFactory;
-        $this->state = $state;
-        $this->forwardFactory = $forwardFactory;
-    }
-
-    public function execute()
+    /**
+     * Runs until the time limit ends the request with a fatal error.
+     *
+     * @return void
+     */
+    protected function causeError(): void
     {
-        if ($this->state->getMode() === State::MODE_DEVELOPER) {
-            do {
-                $product = $this->productFactory->create();
-                $this->productResourceFactory->create()->load(
-                    $product,
-                    68
-                );
-                $typeInstance = $product->getTypeInstance();
-                if ($typeInstance instanceof Configurable) {
-                    $typeInstance->getUsedProducts($product);
-                }
-            } while (true);
-        } else {
-            return $this->forwardFactory->create()->forward('noroute');
+        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- the time limit causes the fatal error
+        set_time_limit(1);
+
+        // the time limit counts the time the processor works, so the loop calculates instead of waiting
+        $value = 0.0;
+
+        // the value approaches the golden ratio, so only the time limit ends the loop
+        while ($value < PHP_FLOAT_MAX) {
+            $value = sqrt($value + 1);
         }
     }
 }
